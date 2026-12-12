@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -24,6 +25,27 @@ public class MonitorController {
 
     @GetMapping("/dashboard")
     public Map<String, Object> dashboard() { return service.dashboard(); }
+
+    @GetMapping("/valves")
+    public List<PlantMonitorService.ValveState> valves() { return service.valves(); }
+
+    @PostMapping("/valves/{id}/open")
+    public PlantMonitorService.ValveState openValve(@PathVariable int id) {
+        return setValve(id, true);
+    }
+
+    @PostMapping("/valves/{id}/close")
+    public PlantMonitorService.ValveState closeValve(@PathVariable int id) {
+        return setValve(id, false);
+    }
+
+    private PlantMonitorService.ValveState setValve(int id, boolean open) {
+        try {
+            return service.setValve(id, open);
+        } catch (IllegalArgumentException ex) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, ex.getMessage());
+        }
+    }
 
     @GetMapping("/history")
     public List<Reading> history() { return service.history(); }

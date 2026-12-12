@@ -99,3 +99,73 @@ $('simulation-toggle').addEventListener('click', async () => {
 
 refresh();
 setInterval(refresh, 3000);
+
+// Simulated five-valve process flow controls
+let selectedValveId = 1;
+let valveStates = [];
+
+function renderValveSidebar(valve) {
+  if (!valve) return;
+  $('selected-valve-name').textContent = valve.name;
+  $('selected-valve-tag').textContent = `V-${String(valve.id).padStart(2, '0')}`;
+  $('selected-valve-state').textContent = valve.open ? 'OPEN' : 'CLOSED';
+  $('selected-valve-state').className = `valve-state ${valve.open ? 'open-text' : 'closed-text'}`;
+  $('valve-opening-value').textContent = `${valve.openingPercentage}%`;
+  $('valve-opening-bar').style.width = `${valve.openingPercentage}%`;
+  $('valve-pressure').textContent = number(valve.pressureBar, 2);
+  $('valve-flow').textContent = number(valve.flowRateLpm);
+  $('valve-open').disabled = valve.open;
+  $('valve-close').disabled = !valve.open;
+  document.querySelectorAll('.diagram-valve').forEach((button) => {
+    const active = Number(button.dataset.valve) === valve.id;
+    button.classList.toggle('selected', active);
+  });
+}
+
+function renderValves(valves) {
+  valveStates = valves || [];
+  document.querySelectorAll('.diagram-valve').forEach((button) => {
+    const id = Number(button.dataset.valve);
+    const valve = valveStates.find((item) => item.id === id);
+    if (!valve) return;
+    button.classList.toggle('open', valve.open);
+    button.classList.toggle('closed', !valve.open);
+    button.querySelector('small').textContent = `V-${String(id).padStart(2, '0')} · ${valve.open ? 'OPEN' : 'CLOSED'}`;
+  });
+  renderValveSidebar(valveStates.find((item) => item.id === selectedValveId) || valveStates[0]);
+}
+
+async function loadValves() {
+  const response = await fetch('/api/valves');
+  if (!response.ok) throw new Error('Could not load valve states.');
+  renderValves(await response.json());
+}
+
+document.querySelectorAll('.diagram-valve').forEach((button) => {
+  button.addEventListener('click', () => {
+    selectedValveId = Number(button.dataset.valve);
+    renderValveSidebar(valveStates.find((item) => item.id === selectedValveId));
+  });
+});
+
+async function commandValve(action) {
+  const button = action === 'open' ? $('valve-open') : $('valve-close');
+  button.disabled = true;
+  try {
+    const response = await fetch(`/api/valves/${selectedValveId}/${action}`, { method: 'POST' });
+    if (!response.ok) throw new Error('Valve command was rejected.');
+    const updated = await response.json();
+    valveStates = valveStates.map((item) => item.id === updated.id ? updated : item);
+    renderValves(valveStates);
+  } catch (error) {
+    console.error('Valve control failed:', error);
+    alert('Could not update the simulated valve. Please try again.');
+  } finally {
+    const selected = valveStates.find((item) => item.id === selectedValveId);
+    if (selected) renderValveSidebar(selected);
+  }
+}
+
+$('valve-open').addEventListener('click', () => commandValve('open'));
+$('valve-close').addEventListener('click', () => commandValve('close'));
+loadValves().catch((error) => console.error('Valve initialization failed:', error));

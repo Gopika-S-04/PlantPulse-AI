@@ -24,6 +24,39 @@
       <article class="metric-card"><div class="metric-heading"><span>FLOW RATE</span><span class="metric-icon green">⇢</span></div><div class="metric-value"><strong id="flow-rate">--</strong><span>L/min</span></div><p>Material flow</p><div class="meter"><span id="flow-meter"></span></div></article>
       <article class="metric-card"><div class="metric-heading"><span>RECORDED SAMPLES</span><span class="metric-icon purple">▤</span></div><div class="metric-value"><strong id="total-readings">--</strong><span></span></div><p>Session readings</p><div class="sample-note">Updates every 5 seconds</div></article>
     </section>
+
+    <section class="process-section panel" id="process-control">
+      <div class="panel-heading process-heading">
+        <div><p class="eyebrow">SIMULATED PROCESS / FIVE VALVES</p><h2>Plant process flow &amp; valve control</h2>
+        <p class="process-subtitle">Select a valve in the process line to inspect and operate its simulated state.</p></div>
+        <span class="pill">DEMO CONTROL</span>
+      </div>
+      <div class="process-layout">
+        <div class="flow-canvas" aria-label="Process flow diagram">
+          <div class="flow-node tank"><span class="node-icon">▤</span><b>Storage tank</b><small>TK-01</small></div>
+          <div class="pipe-segment"><span class="flow-arrow">→</span><button class="diagram-valve closed" data-valve="1"><span>◇</span><b>Valve 1</b><small>V-01</small></button><span class="flow-arrow">→</span></div>
+          <div class="flow-node pump"><span class="node-icon">◉</span><b>Transfer pump</b><small>P-01</small></div>
+          <div class="pipe-segment"><span class="flow-arrow">→</span><button class="diagram-valve closed" data-valve="2"><span>◇</span><b>Valve 2</b><small>V-02</small></button><span class="flow-arrow">→</span></div>
+          <div class="flow-node vessel"><span class="node-icon">▥</span><b>Process vessel</b><small>TK-02</small></div>
+          <div class="pipe-segment"><span class="flow-arrow">→</span><button class="diagram-valve closed" data-valve="3"><span>◇</span><b>Valve 3</b><small>V-03</small></button><span class="flow-arrow">→</span></div>
+          <div class="flow-node filter"><span class="node-icon">▦</span><b>Filter unit</b><small>F-01</small></div>
+          <div class="pipe-segment"><span class="flow-arrow">→</span><button class="diagram-valve closed" data-valve="4"><span>◇</span><b>Valve 4</b><small>V-04</small></button><span class="flow-arrow">→</span></div>
+          <div class="flow-node tank"><span class="node-icon">▤</span><b>Product tank</b><small>TK-03</small></div>
+          <div class="pipe-segment"><span class="flow-arrow">→</span><button class="diagram-valve closed" data-valve="5"><span>◇</span><b>Valve 5</b><small>V-05</small></button><span class="flow-arrow">→</span></div>
+          <div class="flow-node outlet"><span class="node-icon">⇢</span><b>Outlet</b><small>OUT-01</small></div>
+        </div>
+        <aside class="valve-sidebar">
+          <p class="eyebrow">SELECTED EQUIPMENT</p>
+          <h3 id="selected-valve-name">Valve 1</h3>
+          <div class="valve-state-row"><span id="selected-valve-state" class="valve-state closed-text">CLOSED</span><span class="equipment-id" id="selected-valve-tag">V-01</span></div>
+          <div class="valve-opening"><div><span>OPENING POSITION</span><strong id="valve-opening-value">0%</strong></div><div class="position-track"><span id="valve-opening-bar"></span></div></div>
+          <div class="valve-readings"><div><span>Line pressure</span><strong><span id="valve-pressure">4.2</span> bar</strong></div><div><span>Estimated flow</span><strong><span id="valve-flow">0.0</span> L/min</strong></div></div>
+          <div class="valve-actions"><button id="valve-open" class="valve-open">Open valve</button><button id="valve-close" class="valve-close">Close valve</button></div>
+          <p class="sidebar-note">Select any valve symbol in the diagram. Open/Close changes this demo valve state only.</p>
+        </aside>
+      </div>
+      <p class="process-disclaimer"><strong>Simulation only:</strong> Valve commands and process values are virtual demonstrations. No physical valves, PLC, or industrial equipment are connected.</p>
+    </section>
     <section class="content-grid">
       <article class="panel"><div class="panel-heading"><div><p class="eyebrow">SYSTEM NOTIFICATIONS</p><h2>Active alerts</h2></div><span class="pill" id="alert-count">0 alerts</span></div><ul id="alerts" class="alerts"><li class="muted">Waiting for sensor data…</li></ul></article>
       <article class="panel"><div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Reading history</h2></div><span class="pill">Latest 30</span></div><div class="table-wrap"><table><thead><tr><th>TIME</th><th>TEMP</th><th>PRESSURE</th><th>FLOW</th><th>STATUS</th></tr></thead><tbody id="history"><tr><td colspan="5" class="muted">Loading readings…</td></tr></tbody></table></div></article>

@@ -78,3 +78,15 @@ The Docker build compiles the app using Maven and Java 17. Render supplies the `
 ## Data storage note
 
 The H2 database is in-memory. Reading history is reset whenever the application restarts or redeploys. Use a managed persistent database for long-term storage.
+
+
+## Simulated process flow and valve controls
+
+The dashboard includes a process-flow demonstration with five selectable valves (Valve 1–Valve 5). Select a valve symbol to view its state, opening percentage, illustrative line pressure, and estimated flow. The Open and Close buttons update the simulated valve state through the Spring Boot API.
+
+Valve endpoints:
+- `GET /api/valves`
+- `POST /api/valves/{id}/open`
+- `POST /api/valves/{id}/close`
+
+These controls are software simulation only. They do not connect to PLCs, physical valves, or industrial equipment and must not be used for operational control or safety decisions.
